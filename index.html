@@ -435,6 +435,62 @@ svg{display:block}
 .dresult .t{font-family:var(--f-title);font-weight:700;font-size:26px;margin:6px 0 4px}
 .dresult .d{color:var(--ink2);font-size:15px;margin-bottom:18px}
 
+/* ---------- v181 旅行 ---------- */
+.trh{font-family:var(--f-title);font-size:20px;font-weight:700;margin:20px 2px 10px}
+.trbig{position:relative;overflow:hidden;border-radius:26px;padding:20px 20px 18px;color:#fff;text-align:left;width:100%;margin-bottom:14px;background:linear-gradient(135deg,#E8466F 0%,#FF8A72 60%,#F2B85C 130%);box-shadow:0 12px 30px rgba(232,70,111,.28)}
+.trbig::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.13);pointer-events:none}
+.trbig .wh{font-family:var(--f-title);font-size:26px;font-weight:700;line-height:1.2;position:relative;padding-right:78px;overflow-wrap:anywhere}
+.trbig .wn{font-size:14px;opacity:.92;margin-top:2px;position:relative;padding-right:78px}
+.trbig .cd{position:absolute;right:20px;top:18px;text-align:right;z-index:1}
+.trbig .cd b{display:block;font-family:var(--f-num);font-style:italic;font-size:46px;line-height:1}
+.trbig .cd span{font-size:12px;opacity:.9}
+.trbig .cd.tx b{font-family:var(--f-title);font-style:normal;font-size:22px}
+.trbig .mt{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative}
+.trbig .mt span{background:rgba(255,255,255,.22);border-radius:99px;padding:4px 10px;font-size:13px}
+.trbig .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:12px;overflow:hidden;position:relative}
+.trbig .bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.trbook{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trmini{background:var(--card);border-radius:8px;padding:7px;box-shadow:var(--shadow);text-align:left;width:100%;transform:rotate(var(--r,0deg))}
+.trmini .in{border:1.5px dashed rgba(232,70,111,.4);border-radius:4px;padding:12px 10px 10px;min-height:140px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
+.trmini .c{font-family:var(--f-title);font-size:20px;font-weight:700;color:var(--rose);line-height:1.2;padding-right:24px;overflow-wrap:anywhere}
+.trmini .s{font-size:12px;color:var(--ink2);overflow-wrap:anywhere}
+.trmini .q{font-size:13px;margin-top:6px;font-style:italic;overflow-wrap:anywhere}
+.trmini .dt{font-size:11px;color:var(--muted);margin-top:auto;padding-top:6px}
+.trmini .mk{position:absolute;right:-12px;top:-12px;width:52px;height:52px;border:2px solid rgba(232,70,111,.28);border-radius:50%;transform:rotate(-18deg)}
+.trtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.trtop h1{font-family:var(--f-title);font-size:26px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.trsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.trsum .card{padding:10px 6px;text-align:center}
+.trsum b{display:block;font-family:var(--f-num);font-style:italic;font-weight:600;font-size:24px;color:var(--rose);line-height:1.1}
+.trsum span{font-size:12px;color:var(--muted)}
+.trdays{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.trdays button{flex:1 0 auto;padding:9px 12px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:14px}
+.trdays button[aria-pressed="true"]{background:var(--rose);color:#fff;font-weight:700}
+.trst{display:flex;gap:10px}
+.trst .rl{flex:none;width:46px;display:flex;flex-direction:column;align-items:center}
+.trst .tm{font-family:var(--f-num);font-style:italic;font-weight:600;font-size:15px;color:var(--rose)}
+.trst .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--rose);background:var(--card);margin-top:3px;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.trst.ok .dot{background:var(--mint);border-color:var(--mint)}
+.trst .ln{flex:1;width:2px;background:var(--rose-soft);margin-top:3px;min-height:16px}
+.trst .bx{flex:1;min-width:0;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:11px 13px;margin-bottom:6px}
+.trst.ok .bx{opacity:.6}
+.trst .t{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.trst .k{font-size:13px;color:var(--ink2);margin-top:2px}
+.trst .mo{display:inline-block;margin-top:6px;font-size:12px;background:var(--gold-soft);color:#9a6512;border-radius:99px;padding:2px 9px}
+@media (prefers-color-scheme: dark){.trst .mo{color:var(--gold)}}
+.trst .tp{font-size:12.5px;color:var(--rose);margin-top:5px;overflow-wrap:anywhere}
+.trst .op{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.trst .op button{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--fill);color:var(--ink2)}
+.tradd{display:block;margin:0 0 10px 56px;font-size:12px;color:var(--muted);padding:3px 10px;border:1px dashed var(--line);border-radius:99px}
+.trlist{padding:10px 16px;font-size:14px;margin-bottom:6px}
+.trlist div{padding:5px 0;border-top:.5px solid var(--line);overflow-wrap:anywhere}
+.trlist div:first-child{border:0}
+.trpre{white-space:pre-wrap;font-size:13px;line-height:1.55;background:var(--card);border-radius:14px;padding:12px;max-height:42vh;overflow:auto;margin:0 0 12px;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+.trpk{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.trpk button{font-size:13px;padding:6px 11px;border-radius:99px;background:var(--card);box-shadow:var(--shadow)}
+.trpk button[aria-pressed="true"]{background:var(--rose);color:#fff}
+.field input[inputmode=numeric]{flex:1;min-width:0;border:0;background:transparent;text-align:right;outline:none;font-size:16px;color:var(--ink2)}
+
 /* ---------- places ---------- */
 .pstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .pstats .card{padding:14px 16px}
@@ -4153,10 +4209,11 @@ function togetherPage(){
   const s = seenAt('coupons');
   const todos = Store.all('todo'), places = Store.all('place');
   const sub = S.togetherSeg === 'wish' ? (todos.length ? '一起完成了 ' + todos.filter(x => x.done).length + ' 个心愿' : '想和 TA 一起做的事')
-    : S.togetherSeg === 'places' ? '一起走过的地方' : S.togetherSeg === 'scratch' ? '每天一张，看看今天手气' : S.togetherSeg === 'wheel' ? '不知道去哪？转一下' : S.togetherSeg === 'dice' ? (S.diceOpen ? '只属于我们俩的小游戏' : '上了锁的小秘密') : '送给对方的小特权';
-  pageHead(p, '一起', sub, [['wish', '心愿清单'], ['places', '去过的地方'], ['coupons', '爱的小券', Store.all('coupon').some(c => (c.to === S.me && (c.at || 0) > s) || (c.from === S.me && (c.usedAt || 0) > s))], ['scratch', '刮刮乐', newScratch() > 0 || !(Store.get(todayCardId()) || {}).scratchedAt], ['wheel', '约会转盘', newDatePlans() > 0], ['dice', '🔒 小秘密']], 'togetherSeg');
+    : S.togetherSeg === 'places' ? '一起走过的地方' : S.togetherSeg === 'trip' ? (S.tripId ? '一起去旅行' : '想去哪？排好每一天') : S.togetherSeg === 'scratch' ? '每天一张，看看今天手气' : S.togetherSeg === 'wheel' ? '不知道去哪？转一下' : S.togetherSeg === 'dice' ? (S.diceOpen ? '只属于我们俩的小游戏' : '上了锁的小秘密') : '送给对方的小特权';
+  pageHead(p, '一起', sub, [['wish', '心愿清单'], ['places', '去过的地方'], ['trip', '旅行'], ['coupons', '爱的小券', Store.all('coupon').some(c => (c.to === S.me && (c.at || 0) > s) || (c.from === S.me && (c.usedAt || 0) > s))], ['scratch', '刮刮乐', newScratch() > 0 || !(Store.get(todayCardId()) || {}).scratchedAt], ['wheel', '约会转盘', newDatePlans() > 0], ['dice', '🔒 小秘密']], 'togetherSeg');
   if (S.togetherSeg === 'wish') todoView(p);
   else if (S.togetherSeg === 'places') placesView(p);
+  else if (S.togetherSeg === 'trip') tripView(p);
   else if (S.togetherSeg === 'scratch'){ scratchView(p); seenLater('scratch'); }
   else if (S.togetherSeg === 'wheel'){ wheelView(p); seenLater('wheel'); }
   else if (S.togetherSeg === 'dice') (S.diceOpen ? diceView : lockView)(p);
@@ -4484,6 +4541,216 @@ function placeSheet(cur){
         closeSheet(); toast(cur ? '改好了' : '盖章成功'); haptic();
       }}),
       cur ? h('button', {class: 'btn block ghost danger', text: '删除', onclick: () => confirmSheet('删除「' + cur.city + (cur.name ? ' · ' + cur.name : '') + '」？', '删除', () => { Store.remove(cur.id); toast('删掉了'); })}) : null)));
+}
+
+/* =============== v181 旅行：还没出发的大卡片 + 旅行本小卡片 =============== */
+const tripDay0 = s => parseD(s) || new Date(new Date().toDateString());
+const tripSpan = tr => { const a = parseD(tr.start), b = parseD(tr.end); return a && b && b >= a ? Math.round((b - a) / 864e5) + 1 : 1; };
+const tripNDays = tr => Math.max(tripSpan(tr), (tr.days || []).length, 1);
+const tripDate = (tr, i) => { const d = tripDay0(tr.start); d.setDate(d.getDate() + i); return d; };
+const tripItems = tr => (tr.days || []).flatMap(d => d.items || []);
+const tripPlan = tr => tripItems(tr).reduce((a, x) => a + (+x.cost || 0), 0);
+const tripSpent = tr => tripItems(tr).filter(x => x.ok).reduce((a, x) => a + (+x.cost || 0), 0);
+const tripRange = tr => { const a = parseD(tr.start), b = parseD(tr.end); return a ? fmtMD(a) + (b && +b !== +a ? ' – ' + fmtMD(b) : '') : ''; };
+const tripSave = (id, tr) => Store.put(id, 'trip', tr);
+const tripCopy = async (txt) => { try { await navigator.clipboard.writeText(txt); toast('复制好了，去粘贴给 AI 吧'); } catch { toast('长按上面的文字也能复制'); } };
+function tripSeed(){
+  if (Store.get('tripSeed') || Store.all('trip').length) return;
+  Store.put('tripSeed', 'flag', {at: Date.now()});
+  const I = (tm, t, how, cost, tip) => ({tm, t, how, cost, tip});
+  tripSave('trip_usj', {where: '北京环球影城', from: '北京交通大学', start: '2026-12-18', end: '2026-12-20', budget: 2000, want: '周五晚上先过去住，周六全天在园里玩，周日下午四点多回学校', by: S.me, at: Date.now(), days: [
+    {items: [I('18:30', '从交大出发', '坐地铁', 14, '带好身份证和学生证'), I('19:45', '到花庄站附近酒店入住', '走路', 350, '订周五、周六两晚，一晚约 350 元'),
+      I('20:15', '环球城市大道吃晚饭，拍大地球夜景', '坐地铁', 80, '早点回去睡，明天要早起'), I('22:00', '回酒店休息', '坐地铁', 0, '')]},
+    {items: [I('07:30', '起床，简单吃个早饭', '', 20, ''), I('08:30', '到安检口排队', '坐地铁', 900, '门票两人约 900 元，提前买好；周六人多，开园就进'),
+      I('09:00', '直冲哈利波特与禁忌之旅', '走路', 0, '开园时排队最短'), I('10:30', '侏罗纪世界大冒险', '走路', 0, '全室内'),
+      I('12:00', '三把扫帚吃午饭 + 合喝一杯黄油啤酒', '走路', 200, '吃完歇一会儿'), I('13:30', '看《不可驯服》', '走路', 0, '室内坐着看'),
+      I('15:00', '变形金刚：火种源之战', '走路', 0, '排队超过 50 分钟就先跳过'), I('16:00', '功夫熊猫盖世之地 + 小黄人', '走路', 0, ''),
+      I('17:30', '看花车巡游', '走路', 0, ''), I('18:30', '霍格沃茨城堡灯光秀', '走路', 0, '拍完就撤'),
+      I('19:30', '回酒店，点外卖', '坐地铁', 410, '第二晚房费约 350 元 + 外卖 60 元')]},
+    {items: [I('10:00', '睡到自然醒，退房', '', 0, '行李寄存在酒店前台'), I('11:00', '环球城市大道吃早午餐', '坐地铁', 120, ''),
+      I('13:00', '城市大道逛逛、拍照', '走路', 0, ''), I('15:30', '回酒店拿行李', '坐地铁', 0, ''), I('16:30', '坐地铁回交大', '坐地铁', 14, '')]}],
+    pack: ['身份证 + 学生证', '充电宝', '保温杯', '暖宝宝', '最软的运动鞋', '一个轻便双肩包'],
+    tips: ['看官方 App 实时排队，超过 50 分钟的先跳过', '价格是参考价，买票时以实际为准']});
+}
+function tripView(p){
+  if (!Store.get('tripSeed') && !Store.all('trip').length) setTimeout(tripSeed, 0);  // 不在画页面的时候改数据，免得页面画两遍
+  const cur = S.tripId && Store.get(S.tripId);
+  if (cur && !cur.fin) return tripDetail(p, S.tripId, cur);
+  S.tripId = null;
+  const all = Store.all('trip'), todo = all.filter(x => !x.fin).sort((a, b) => (a.start || '').localeCompare(b.start || '')), done = all.filter(x => x.fin).sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  p.append(h('div', {class: 'trh', text: '还没出发'}));
+  if (!todo.length) p.append(h('div', {class: 'card empty', text: '还没有要去的地方，新建一个吧'}));
+  const today = new Date(new Date().toDateString());
+  todo.forEach(tr => {
+    const a = parseD(tr.start), b = parseD(tr.end) || a, L = a ? Math.round((a - today) / 864e5) : null, n = tripItems(tr).length, pl = tripPlan(tr);
+    const cd = L == null ? null : L > 0 ? h('div', {class: 'cd'}, h('b', {text: String(L)}), h('span', {text: '天后出发'}))
+      : today <= b ? h('div', {class: 'cd tx'}, h('b', {text: '进行中'}), h('span', {text: '玩得开心'})) : h('div', {class: 'cd tx'}, h('b', {text: '回来啦'}), h('span', {text: '收进旅行本吧'}));
+    p.append(h('button', {class: 'trbig', onclick: () => { S.tripId = tr.id; S.tripDay = 0; render(); window.scrollTo(0, 0); }}, cd,
+      h('div', {class: 'wh', text: tr.where}), h('div', {class: 'wn', text: tripRange(tr)}),
+      h('div', {class: 'mt'}, h('span', {text: tripNDays(tr) + ' 天'}), h('span', {text: n + ' 站'}), tr.budget ? h('span', {text: '预计 ' + pl + ' / ' + tr.budget + ' 元'}) : (pl ? h('span', {text: '预计 ' + pl + ' 元'}) : null)),
+      tr.budget ? h('div', {class: 'bar'}, h('i', {style: {width: Math.min(100, pl / tr.budget * 100) + '%'}})) : null));
+  });
+  p.append(h('button', {class: 'btn block ghost', text: '＋ 新建一次旅行', onclick: () => tripForm()}));
+  p.append(h('div', {class: 'trh', text: '旅行本'}));
+  if (!done.length){ p.append(h('div', {class: 'hint', style: {marginTop: '-4px'}, text: '旅行回来后，在行程最下面点「旅行结束，收进旅行本」，就会变成一张小卡片放在这里。'})); return; }
+  const g = h('div', {class: 'trbook'});
+  done.forEach((b, i) => g.append(h('button', {class: 'trmini', style: {'--r': ((i % 3) - 1) * 1.2 + 'deg'}, onclick: () => tripMini(b)},
+    h('div', {class: 'in'}, h('div', {class: 'mk'}), h('div', {class: 'c', text: b.where}),
+      h('div', {class: 's', text: tripNDays(b) + ' 天 · ' + (b.nStops || 0) + ' 站 · 花了 ' + (b.spent || 0) + ' 元'}),
+      b.fav ? h('div', {class: 's', text: '最爱：' + b.fav}) : null, b.say ? h('div', {class: 'q', text: '“' + b.say + '”'}) : null,
+      h('div', {class: 'dt', text: tripRange(b)})))));
+  p.append(g);
+}
+function tripDetail(p, id, tr){
+  const nd = tripNDays(tr); if (!(S.tripDay < nd)) S.tripDay = 0;
+  const its = tripItems(tr), ok = its.filter(x => x.ok).length, left = (tr.budget || 0) - tripPlan(tr);
+  p.append(h('div', {class: 'trtop'}, h('button', {class: 'round', 'aria-label': '返回', text: '‹', style: {fontSize: '24px'}, onclick: () => { S.tripId = null; render(); window.scrollTo(0, 0); }}),
+    h('div', {style: {flex: 1, minWidth: 0}}, h('div', {class: 'sub', style: {fontSize: '13px', color: 'var(--muted)'}, text: tripRange(tr)}), h('h1', {text: tr.where})),
+    h('button', {class: 'btn ghost', style: {padding: '7px 12px', fontSize: '13px'}, text: '改信息', onclick: () => tripForm(id, tr)})));
+  p.append(h('div', {class: 'trsum'},
+    h('div', {class: 'card'}, h('b', {text: ok + '/' + its.length}), h('span', {text: '站打卡'})),
+    h('div', {class: 'card'}, h('b', {text: String(tripSpent(tr))}), h('span', {text: '已花（元）'})),
+    tr.budget ? h('div', {class: 'card'}, h('b', {text: String(Math.abs(left))}), h('span', {text: left >= 0 ? '预算还剩' : '超出预算'}))
+      : h('div', {class: 'card'}, h('b', {text: String(tripPlan(tr))}), h('span', {text: '预计花（元）'}))));
+  const tabs = h('div', {class: 'trdays'});
+  for (let i = 0; i < nd; i++){ const d = tripDate(tr, i); tabs.append(h('button', {'aria-pressed': String(S.tripDay === i), text: '周' + W[d.getDay()] + ' ' + (d.getMonth() + 1) + '/' + d.getDate(), onclick: () => { S.tripDay = i; render(); }})); }
+  if (nd > 1) p.append(tabs);
+  const di = S.tripDay, items = ((tr.days || [])[di] || {}).items || [];
+  const edit = f => { const t = JSON.parse(JSON.stringify(tr)); t.days = t.days || []; while (t.days.length < nd) t.days.push({items: []}); t.days.forEach(d => d.items = d.items || []); f(t, t.days[di].items); tripSave(id, t); };
+  if (!items.length) p.append(h('div', {class: 'hint', text: '这天还没排。可以点下面「让 AI 写攻略」，或者自己加一站。'}));
+  items.forEach((x, i) => {
+    p.append(h('div', {class: 'trst' + (x.ok ? ' ok' : '')},
+      h('div', {class: 'rl'}, h('div', {class: 'tm', text: x.tm || ''}), h('button', {class: 'dot', 'aria-label': '打卡', text: x.ok ? '✓' : '', onclick: () => { haptic(); edit((t, a) => { a[i].ok = !a[i].ok; }); toast(x.ok ? '取消打卡' : '打卡 ✓'); }}), i < items.length - 1 ? h('div', {class: 'ln'}) : null),
+      h('div', {class: 'bx'}, h('div', {class: 't', text: x.t}), x.how ? h('div', {class: 'k', text: x.how}) : null,
+        x.cost ? h('span', {class: 'mo', text: '约 ' + x.cost + ' 元'}) : null, x.tip ? h('div', {class: 'tp', text: '· ' + x.tip}) : null,
+        h('div', {class: 'op'},
+          h('button', {text: '改', onclick: () => tripItemSheet(x, v => edit((t, a) => { a[i] = Object.assign(a[i], v); a.sort((m, n) => (m.tm || '99').localeCompare(n.tm || '99')); }))}),
+          i ? h('button', {text: '↑', 'aria-label': '往上挪', onclick: () => edit((t, a) => { [a[i - 1], a[i]] = [a[i], a[i - 1]]; })}) : null,
+          i < items.length - 1 ? h('button', {text: '↓', 'aria-label': '往下挪', onclick: () => edit((t, a) => { [a[i + 1], a[i]] = [a[i], a[i + 1]]; })}) : null,
+          h('button', {text: '删', onclick: () => confirmSheet('删掉「' + x.t + '」？', '删掉', () => edit((t, a) => { a.splice(i, 1); }))})))));
+    if (i < items.length - 1) p.append(h('button', {class: 'tradd', text: '＋ 在这后面加一站', onclick: () => tripItemSheet(null, v => edit((t, a) => { a.splice(i + 1, 0, v); }))}));
+  });
+  p.append(h('button', {class: 'tradd', style: {marginTop: '4px'}, text: '＋ 加一站', onclick: () => tripItemSheet(null, v => edit((t, a) => { a.push(v); a.sort((m, n) => (m.tm || '99').localeCompare(n.tm || '99')); }))}));
+  if ((tr.pack || []).length) p.append(h('div', {class: 'trh', text: '打包清单'}), h('div', {class: 'card trlist'}, tr.pack.map(x => h('div', {text: '☐ ' + x}))));
+  if ((tr.tips || []).length) p.append(h('div', {class: 'trh', text: '小贴士'}), h('div', {class: 'card trlist'}, tr.tips.map(x => h('div', {text: x}))));
+  p.append(h('div', {class: 'actions', style: {marginTop: '18px'}},
+    h('div', {style: {display: 'flex', gap: '10px'}}, h('button', {class: 'btn block', style: {flex: 1}, text: '让 AI 写攻略', onclick: () => tripAsk(tr)}), h('button', {class: 'btn block ghost', style: {flex: 1}, text: '让 AI 改一改', onclick: () => tripChange(tr)})),
+    h('button', {class: 'btn block ghost', text: '贴回 AI 的回答', onclick: () => tripPaste(id, tr)}),
+    h('button', {class: 'btn block ghost', text: '旅行结束，收进旅行本', onclick: () => tripFinish(id, tr)}),
+    h('button', {class: 'btn block ghost danger', text: '删除这次旅行', onclick: () => confirmSheet('删除「' + tr.where + '」这次旅行？删了找不回来。', '删除', () => { Store.remove(id); S.tripId = null; toast('删掉了'); })})));
+}
+function tripItemSheet(x, onOk){
+  const mk = (v, ph, num) => { const e = h('input', {type: 'text', placeholder: ph, inputmode: num ? 'numeric' : null}); e.value = v == null ? '' : v; return e; };
+  const tm = mk(x && x.tm, '比如 09:00'), t = mk(x && x.t, '去哪 / 干什么'), how = mk(x && x.how, '坐地铁 / 走路 / 打车'), cost = mk(x && x.cost || '', '两人合计', 1), tip = mk(x && x.tip, '选填');
+  openSheet(x ? '改这一站' : '加一站', h('div', null, h('div', {class: 'group'},
+      h('label', {class: 'field'}, h('span', {text: '几点'}), tm), h('label', {class: 'field'}, h('span', {text: '去哪'}), t),
+      h('label', {class: 'field'}, h('span', {text: '怎么去'}), how), h('label', {class: 'field'}, h('span', {text: '花多少（元）'}), cost),
+      h('label', {class: 'field'}, h('span', {text: '要注意'}), tip)),
+    h('button', {class: 'btn block', text: '好了', onclick: () => {
+      if (!t.value.trim()){ toast('写一下去哪'); return; }
+      const m = tm.value.trim().replace('：', ':').match(/^(\d{1,2}):?(\d{2})$/);
+      onOk({tm: m ? m[1].padStart(2, '0') + ':' + m[2] : tm.value.trim(), t: t.value.trim(), how: how.value.trim(), cost: +(cost.value.match(/\d+/) || [0])[0], tip: tip.value.trim()});
+      closeSheet(); toast('好了');
+    }})));
+}
+function tripForm(id, cur){
+  const mk = (v, ph, type, num) => { const e = h('input', {type: type || 'text', placeholder: ph, inputmode: num ? 'numeric' : null}); e.value = v || ''; return e; };
+  const w = mk(cur && cur.where, '比如：北京环球影城'), fr = mk(cur && cur.from, '比如：北京交通大学'), s = mk(cur && cur.start, '', 'date'), e = mk(cur && cur.end, '', 'date'),
+    b = mk(cur && cur.budget || '', '比如：2000', 'text', 1), want = h('textarea', {class: 'bigta', placeholder: '想怎么玩？比如：周五晚上先过去住，周六全天玩，别太累（只告诉 AI，不显示）', style: {minHeight: '90px'}});
+  want.value = cur && cur.want || '';
+  openSheet(cur ? '改信息' : '新建一次旅行', h('div', null, h('div', {class: 'group'},
+      h('label', {class: 'field'}, h('span', {text: '去哪'}), w), h('label', {class: 'field'}, h('span', {text: '从哪出发'}), fr),
+      h('label', {class: 'field'}, h('span', {text: '出发'}), s), h('label', {class: 'field'}, h('span', {text: '回来'}), e),
+      h('label', {class: 'field'}, h('span', {text: '两人预算（元）'}), b)), want,
+    h('button', {class: 'btn block', text: cur ? '保存' : '建好，去让 AI 写攻略', onclick: () => {
+      if (!w.value.trim() || !s.value){ toast('至少写去哪和出发日期'); return; }
+      const end = e.value && e.value >= s.value ? e.value : s.value;
+      const t = Object.assign({days: [], pack: [], tips: [], by: S.me, at: Date.now()}, cur || {}, {where: w.value.trim(), from: fr.value.trim(), start: s.value, end, budget: +(b.value.match(/\d+/) || [0])[0], want: want.value.trim()});
+      const nid = id || 'trip_' + uid(); tripSave(nid, t); closeSheet();
+      if (!cur){ S.tripId = nid; S.tripDay = 0; render(); window.scrollTo(0, 0); setTimeout(() => tripAsk(t), 350); } else toast('改好了');
+    }})));
+}
+const TRIP_FMT = tr => { const a = tripDate(tr, 0), b = tripDate(tr, 1);
+  return `请严格按下面的格式回答，每一站一行，用｜隔开，方便我贴进 app：
+【第1天｜${fmtW(a)}】
+09:00｜去哪或干什么｜怎么去（只写：坐地铁 / 走路 / 打车）｜花多少钱（两人合计，只写数字）｜要注意什么
+【第2天｜${fmtW(b)}】
+……
+【打包清单】
+- 要带的东西
+【小贴士】
+- 一句话`; };
+function tripInfo(tr){ const a = parseD(tr.start), b = parseD(tr.end);
+  return `我们是一对情侣，想去「${tr.where}」玩。\n日期：${a ? fmtW(a) : ''}${b && +b !== +a ? ' 到 ' + fmtW(b) : ''}${tr.from ? '，从' + tr.from + '出发' : ''}。\n两人预算：${tr.budget ? tr.budget + ' 元左右' : '还没定，别花太多'}。${tr.want ? '\n我们的安排和要求：' + tr.want + '。' : ''}`; }
+function tripShow(title, txt, hint){
+  openSheet(title, h('div', null, h('div', {class: 'hint', style: {marginTop: 0}, text: hint}), h('div', {class: 'trpre', text: txt}),
+    h('button', {class: 'btn block', text: '复制', onclick: () => tripCopy(txt)})));
+}
+function tripAsk(tr){
+  tripShow('让 AI 写攻略', tripInfo(tr) + `\n\n请帮我们写一份非常详细的攻略：每天按时间从早到晚排，每一站写清楚几点、去哪、怎么去、花多少钱、要注意什么，吃饭和休息也排进去，最后附上打包清单和小贴士。\n\n` + TRIP_FMT(tr),
+    '点「复制」，粘贴给反重力、豆包、DeepSeek 都行。它写完后，把回答整段复制，回来点「贴回 AI 的回答」。');
+}
+function tripChange(tr){
+  const ask = h('textarea', {class: 'bigta', placeholder: '想改哪里？比如：周日下雨，换成室内的；再省 200 块', style: {minHeight: '100px'}});
+  openSheet('让 AI 改一改', h('div', null, ask, h('button', {class: 'btn block', text: '生成要发给 AI 的话', onclick: () => {
+    const now = (tr.days || []).map((d, j) => `【第${j + 1}天｜${fmtW(tripDate(tr, j))}】\n` + (d.items || []).map(x => [x.tm, x.t, x.how, x.cost || 0, x.tip].join('｜')).join('\n')).join('\n');
+    tripShow('让 AI 改一改', tripInfo(tr) + `\n\n这是我们现在的行程：\n${now}\n\n想改的地方：${ask.value.trim() || '帮我们再优化一下'}\n\n请改好后给出完整的新行程，还是写得很详细。\n\n` + TRIP_FMT(tr), '复制给 AI，再把它的回答贴回来，旧的行程会被新的换掉（打过的卡也会清掉）。');
+  }})));
+}
+// 把 AI 的回答读成行程：一行开头是时间就算一站
+function tripParse(text){
+  const days = [], pack = [], tips = []; let cur = null, sec = 'day';
+  String(text || '').split(/\r?\n/).forEach(raw => {
+    const l = raw.replace(/\*\*/g, '').replace(/^[\s>#*\-•·|｜]+/, '').trim(); if (!l) return;
+    const hd = l.match(/^【(.+?)】/) || l.match(/^(第\s*[一二三四五六七八九十\d]+\s*天.*)$/) || l.match(/^((?:Day|DAY)\s*\d+.*)$/);
+    if (hd){ const n = hd[1]; if (/打包|清单|要带/.test(n)) sec = 'pack'; else if (/贴士|提醒|注意/.test(n)) sec = 'tips'; else { sec = 'day'; cur = {items: []}; days.push(cur); } return; }
+    const m = l.match(/^(\d{1,2})\s*[:：]\s*(\d{2})(?:\s*[-~–—至到]\s*\d{1,2}\s*[:：]\s*\d{2})?\s*[｜|:：、，,.\-—]?\s*(.*)$/);
+    if (m && sec === 'day'){
+      if (!cur){ cur = {items: []}; days.push(cur); }
+      const pt = m[3].split(/\s*[｜|]\s*/).map(s => s.trim());
+      if (!pt[0]) return;
+      cur.items.push({tm: m[1].padStart(2, '0') + ':' + m[2], t: pt[0].slice(0, 60), how: (pt[1] || '').slice(0, 30), cost: +((pt[2] || '').match(/\d+/) || [0])[0], tip: pt.slice(3).join('，').slice(0, 120)});
+      return;
+    }
+    if (sec === 'pack') pack.push(l.slice(0, 40)); else if (sec === 'tips') tips.push(l.slice(0, 120));
+  });
+  return {days: days.filter(d => d.items.length), pack: pack.slice(0, 30), tips: tips.slice(0, 15)};
+}
+function tripPaste(id, tr){
+  const ta = h('textarea', {class: 'bigta', placeholder: '把 AI 的回答整段粘贴在这里', style: {minHeight: '220px'}});
+  openSheet('贴回 AI 的回答', h('div', null, ta, h('button', {class: 'btn block', text: '排进行程', onclick: () => {
+    const r = tripParse(ta.value);
+    if (!r.days.length){ toast('没认出来：每一站要以时间开头，比如 09:00'); return; }
+    const t = Object.assign({}, tr, {days: r.days}); if (r.pack.length) t.pack = r.pack; if (r.tips.length) t.tips = r.tips;
+    tripSave(id, t); S.tripDay = 0; closeSheet(); toast('排好了：' + r.days.length + ' 天，' + r.days.reduce((a, d) => a + d.items.length, 0) + ' 站');
+  }})));
+}
+function tripFinish(id, tr){
+  const its = tripItems(tr), ok = its.filter(x => x.ok), pool = ok.length ? ok : its; let fav = '';
+  const say = h('input', {class: 'input', type: 'text', maxlength: '40', placeholder: '一句话总结这次旅行（选填）'});
+  const city = h('input', {type: 'text', maxlength: '10'}); city.value = (tr.where || '').slice(0, 10);
+  const pk = h('div', {class: 'trpk'}, pool.slice(0, 24).map(x => { const b = h('button', {'aria-pressed': 'false', text: x.t.slice(0, 16), onclick: () => { fav = x.t.slice(0, 30); [...pk.children].forEach(c => c.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); }}); return b; }));
+  openSheet('收进旅行本', h('div', null,
+    h('div', {class: 'card trlist'}, h('div', {text: '玩了 ' + tripNDays(tr) + ' 天'}), h('div', {text: '去了 ' + ok.length + ' 站（打了卡的）'}), h('div', {text: '实际花了 ' + tripSpent(tr) + ' 元' + (tr.budget ? ' / 预算 ' + tr.budget : '')})),
+    pool.length ? h('div', {class: 'hint', text: '最喜欢的一站'}) : null, pool.length ? pk : null, say,
+    h('details', {class: 'pfigd', style: {margin: '10px 0'}}, h('summary', {text: '让 AI 帮我写这句话'}), (() => { const q = `我们刚和对象去了「${tr.where}」（${tripRange(tr)}），去了这些地方：${pool.map(x => x.t).join('、')}。花了 ${tripSpent(tr)} 元。请用一句甜甜的话（20 字以内）帮我们总结这次旅行。`;
+      return h('div', null, h('div', {class: 'trpre', style: {marginTop: '8px'}, text: q}), h('button', {class: 'btn block ghost', text: '复制，粘贴给 AI', onclick: () => tripCopy(q)}), h('div', {class: 'hint', text: 'AI 写好后，把那句话粘贴到上面的框里。'})); })()),
+    h('div', {class: 'group'}, h('label', {class: 'field'}, h('span', {text: '同时记进「去过的地方」，城市'}), city)),
+    h('button', {class: 'btn block', text: '做成小卡片', onclick: () => {
+      Store.put(id, 'trip', Object.assign({}, tr, {fin: true, finAt: Date.now(), nStops: ok.length, spent: tripSpent(tr), fav, say: say.value.trim()}));
+      if (city.value.trim()) Store.put('p_' + id, 'place', {city: city.value.trim(), name: tr.where !== city.value.trim() ? tr.where.slice(0, 20) : '', date: tr.start, note: say.value.trim(), by: S.me, at: Date.now()});
+      S.tripId = null; closeSheet(); toast('收进旅行本了'); haptic();
+    }})));
+}
+function tripMini(b){
+  openSheet(b.where, h('div', null,
+    h('div', {class: 'card trlist'}, h('div', {text: tripRange(b)}), h('div', {text: tripNDays(b) + ' 天 · ' + (b.nStops || 0) + ' 站 · 花了 ' + (b.spent || 0) + ' 元'}),
+      b.fav ? h('div', {text: '最喜欢：' + b.fav}) : null, b.say ? h('div', {text: '“' + b.say + '”'}) : null),
+    (b.days || []).map((d, j) => (d.items || []).length ? h('div', null, h('div', {class: 'hint', style: {margin: '12px 4px 6px'}, text: fmtW(tripDate(b, j))}),
+      h('div', {class: 'card trlist'}, d.items.map(x => h('div', {text: (x.ok ? '✓ ' : '　 ') + (x.tm || '') + '  ' + x.t})))) : null),
+    h('div', {class: 'actions', style: {marginTop: '14px'}},
+      h('button', {class: 'btn block ghost', text: '放回「还没出发」', onclick: () => { Store.put(b.id, 'trip', Object.assign({}, Store.get(b.id), {fin: false})); closeSheet(); toast('放回去了'); }}),
+      h('button', {class: 'btn block ghost danger', text: '删除这张卡片', onclick: () => confirmSheet('删除「' + b.where + '」这张卡片？', '删除', () => { Store.remove(b.id); toast('删掉了'); })}))));
 }
 
 /* =============== us: TA 的说明书 / 留言 =============== */
