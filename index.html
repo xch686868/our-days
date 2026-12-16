@@ -435,8 +435,14 @@ svg{display:block}
 .dresult .t{font-family:var(--f-title);font-weight:700;font-size:26px;margin:6px 0 4px}
 .dresult .d{color:var(--ink2);font-size:15px;margin-bottom:18px}
 
-/* ---------- v181 旅行 ---------- */
-.trh{font-family:var(--f-title);font-size:20px;font-weight:700;margin:20px 2px 10px}
+/* ---------- v181 旅行 & v182 DeepSeek 直连 ---------- */
+.trh{font-family:var(--f-title);font-size:20px;font-weight:700;margin:20px 2px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trcfg{font-family:var(--f-body);font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--card);color:var(--ink2);box-shadow:var(--shadow)}
+.trcfg.on{background:var(--rose-soft);color:var(--rose)}
+.trstat{font-size:13px;color:var(--ink2);background:var(--rose-soft);border-radius:14px;padding:10px 12px;margin:10px 0;line-height:1.5}
+.trmod{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
+.trmod button{padding:10px 8px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:13px;line-height:1.35;text-align:center}
+.trmod button[aria-pressed="true"]{background:var(--rose);color:#fff;font-weight:700}
 .trbig{position:relative;overflow:hidden;border-radius:26px;padding:20px 20px 18px;color:#fff;text-align:left;width:100%;margin-bottom:14px;background:linear-gradient(135deg,#E8466F 0%,#FF8A72 60%,#F2B85C 130%);box-shadow:0 12px 30px rgba(232,70,111,.28)}
 .trbig::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.13);pointer-events:none}
 .trbig .wh{font-family:var(--f-title);font-size:26px;font-weight:700;line-height:1.2;position:relative;padding-right:78px;overflow-wrap:anywhere}
@@ -4543,6 +4549,79 @@ function placeSheet(cur){
       cur ? h('button', {class: 'btn block ghost danger', text: '删除', onclick: () => confirmSheet('删除「' + cur.city + (cur.name ? ' · ' + cur.name : '') + '」？', '删除', () => { Store.remove(cur.id); toast('删掉了'); })}) : null)));
 }
 
+/* =============== v182 DeepSeek 直连（Key 仅存情侣暗号房间，绝不进源码） =============== */
+const AI_EP = 'https://api.deepseek.com/chat/completions';
+const aiCfg = () => Store.get('aicfg') || {};
+const aiKey = () => String(aiCfg().key || '').trim();
+const aiModel = () => String(aiCfg().model || 'deepseek-chat').trim();
+const aiMask = k => k.length > 10 ? k.slice(0, 6) + '…' + k.slice(-4) : (k ? '已配置' : '');
+async function aiAsk(prompt, opt){
+  const o = opt || {}, key = (o.key || aiKey()).trim(), model = o.model || aiModel();
+  if (!key) throw new Error('还没填 DeepSeek API Key');
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), o.timeout || 90000);
+  try {
+    const msgs = [];
+    if (o.system) msgs.push({role: 'system', content: o.system});
+    msgs.push({role: 'user', content: prompt});
+    const body = {model, messages: msgs, temperature: o.temperature == null ? 0.7 : o.temperature};
+    if (o.maxTokens) body.max_tokens = o.maxTokens;
+    const r = await fetch(AI_EP, {method: 'POST', signal: ctrl.signal, headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key}, body: JSON.stringify(body)});
+    if (!r.ok){
+      if (r.status === 401) throw new Error('API Key 无效或已停用，请去「AI 设置」换一个');
+      if (r.status === 402) throw new Error('DeepSeek 账户余额不足，请充值后再试');
+      if (r.status === 429) throw new Error('请求太频繁，等几秒再试');
+      let msg = 'HTTP ' + r.status;
+      try { const j = await r.json(); if (j && j.error && j.error.message) msg = j.error.message; } catch {}
+      throw new Error('DeepSeek 报错：' + msg);
+    }
+    const j = await r.json();
+    const text = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if (!text || !text.trim()) throw new Error('AI 没返回内容，再试一次');
+    return text.trim();
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('请求超时了，网络有点慢，可以重试或改用复制粘贴');
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+function aiSettingsSheet(onSaved){
+  const cur = aiCfg();
+  let model = cur.model === 'deepseek-reasoner' ? 'deepseek-reasoner' : 'deepseek-chat';
+  const inp = h('input', {type: 'password', autocomplete: 'off', placeholder: cur.key ? '留空保持当前 Key，或粘贴新 sk-...' : '粘贴 sk-... 开头的 DeepSeek API Key'});
+  let shown = false;
+  const eye = h('button', {class: 'btn ghost', style: {padding: '6px 10px', fontSize: '12px', flex: 'none'}, text: '显示', onclick: () => { shown = !shown; inp.type = shown ? 'text' : 'password'; eye.textContent = shown ? '隐藏' : '显示'; }});
+  const mBtns = [
+    ['deepseek-chat', '快速模式\ndeepseek-chat'],
+    ['deepseek-reasoner', '深度思考\ndeepseek-reasoner']
+  ];
+  const mWrap = h('div', {class: 'trmod'});
+  const refreshM = () => [...mWrap.children].forEach((b, idx) => b.setAttribute('aria-pressed', String(mBtns[idx][0] === model)));
+  mBtns.forEach(([val, label]) => mWrap.append(h('button', {'aria-pressed': String(val === model), style: {whiteSpace: 'pre-line'}, text: label, onclick: () => { model = val; refreshM(); }})));
+  const stat = h('div', {class: 'trstat', style: {display: 'none'}});
+  const saveBtn = h('button', {class: 'btn block', text: '保存并测试连通', onclick: async () => {
+    const k = inp.value.trim() || aiKey();
+    if (!k){ toast('请先粘贴 DeepSeek API Key'); return; }
+    if (!/^sk-/.test(k)){ toast('Key 一般以 sk- 开头，再检查一下'); return; }
+    saveBtn.disabled = true; saveBtn.textContent = '正在测试连接 DeepSeek…';
+    stat.style.display = 'block'; stat.textContent = '发一条极短测试消息确认 Key 可用…';
+    try {
+      await aiAsk('只回复OK', {key: k, model: 'deepseek-chat', maxTokens: 8, timeout: 20000});
+      Store.put('aicfg', 'aicfg', {key: k, model, by: S.me, at: Date.now()});
+      closeSheet(); toast('连上了！两台手机已同步'); haptic();
+      if (onSaved) onSaved();
+    } catch (e) {
+      stat.textContent = '测试失败：' + (e && e.message ? e.message : String(e));
+      saveBtn.disabled = false; saveBtn.textContent = '保存并测试连通';
+    }
+  }});
+  openSheet('AI 设置（DeepSeek）', h('div', null,
+    cur.key ? h('div', {class: 'trstat', text: '当前已配置：' + aiMask(cur.key) + '（' + (cur.model || 'deepseek-chat') + '）'}) : null,
+    h('div', {class: 'group'}, h('label', {class: 'field'}, h('span', {text: 'API Key'}), h('div', {style: {display: 'flex', gap: '8px', alignItems: 'center', flex: 1}}, inp, eye))),
+    h('div', {class: 'hint', style: {marginBottom: '4px'}, text: '选择模型（日常推荐快速模式，几秒出攻略）'}),
+    mWrap, stat, saveBtn,
+    cur.key ? h('button', {class: 'btn block ghost danger', style: {marginTop: '10px'}, text: '清空已保存的 Key', onclick: () => confirmSheet('清空后将退回手动复制粘贴模式，确定清空？', '清空', () => { Store.remove('aicfg'); closeSheet(); toast('已清空'); })}) : null,
+    h('div', {class: 'hint', text: 'Key 只保存在你们俩的情侣暗号房间里，不会出现在公开网页源码中；一台手机填好，另一台自动同步。'})));
+}
+
 /* =============== v181 旅行：还没出发的大卡片 + 旅行本小卡片 =============== */
 const tripDay0 = s => parseD(s) || new Date(new Date().toDateString());
 const tripSpan = tr => { const a = parseD(tr.start), b = parseD(tr.end); return a && b && b >= a ? Math.round((b - a) / 864e5) + 1 : 1; };
@@ -4578,7 +4657,8 @@ function tripView(p){
   if (cur && !cur.fin) return tripDetail(p, S.tripId, cur);
   S.tripId = null;
   const all = Store.all('trip'), todo = all.filter(x => !x.fin).sort((a, b) => (a.start || '').localeCompare(b.start || '')), done = all.filter(x => x.fin).sort((a, b) => (b.start || '').localeCompare(a.start || ''));
-  p.append(h('div', {class: 'trh', text: '还没出发'}));
+  p.append(h('div', {class: 'trh'}, h('span', {text: '还没出发'}),
+    h('button', {class: 'trcfg' + (aiKey() ? ' on' : ''), text: aiKey() ? '✦ DeepSeek 已连' : '⚙ AI 设置', onclick: () => aiSettingsSheet()})));
   if (!todo.length) p.append(h('div', {class: 'card empty', text: '还没有要去的地方，新建一个吧'}));
   const today = new Date(new Date().toDateString());
   todo.forEach(tr => {
@@ -4634,8 +4714,8 @@ function tripDetail(p, id, tr){
   if ((tr.pack || []).length) p.append(h('div', {class: 'trh', text: '打包清单'}), h('div', {class: 'card trlist'}, tr.pack.map(x => h('div', {text: '☐ ' + x}))));
   if ((tr.tips || []).length) p.append(h('div', {class: 'trh', text: '小贴士'}), h('div', {class: 'card trlist'}, tr.tips.map(x => h('div', {text: x}))));
   p.append(h('div', {class: 'actions', style: {marginTop: '18px'}},
-    h('div', {style: {display: 'flex', gap: '10px'}}, h('button', {class: 'btn block', style: {flex: 1}, text: '让 AI 写攻略', onclick: () => tripAsk(tr)}), h('button', {class: 'btn block ghost', style: {flex: 1}, text: '让 AI 改一改', onclick: () => tripChange(tr)})),
-    h('button', {class: 'btn block ghost', text: '贴回 AI 的回答', onclick: () => tripPaste(id, tr)}),
+    h('div', {style: {display: 'flex', gap: '10px'}}, h('button', {class: 'btn block', style: {flex: 1}, text: '让 AI 写攻略', onclick: () => tripAsk(id, tr)}), h('button', {class: 'btn block ghost', style: {flex: 1}, text: '让 AI 改一改', onclick: () => tripChange(id, tr)})),
+    h('div', {style: {display: 'flex', gap: '10px'}}, h('button', {class: 'btn block ghost', style: {flex: 1}, text: '贴回 AI 的回答', onclick: () => tripPaste(id, tr)}), h('button', {class: 'btn block ghost', style: {flex: 1}, text: aiKey() ? '✦ AI 设置' : '⚙ 设置 DeepSeek', onclick: () => aiSettingsSheet()})),
     h('button', {class: 'btn block ghost', text: '旅行结束，收进旅行本', onclick: () => tripFinish(id, tr)}),
     h('button', {class: 'btn block ghost danger', text: '删除这次旅行', onclick: () => confirmSheet('删除「' + tr.where + '」这次旅行？删了找不回来。', '删除', () => { Store.remove(id); S.tripId = null; toast('删掉了'); })})));
 }
@@ -4667,7 +4747,7 @@ function tripForm(id, cur){
       const end = e.value && e.value >= s.value ? e.value : s.value;
       const t = Object.assign({days: [], pack: [], tips: [], by: S.me, at: Date.now()}, cur || {}, {where: w.value.trim(), from: fr.value.trim(), start: s.value, end, budget: +(b.value.match(/\d+/) || [0])[0], want: want.value.trim()});
       const nid = id || 'trip_' + uid(); tripSave(nid, t); closeSheet();
-      if (!cur){ S.tripId = nid; S.tripDay = 0; render(); window.scrollTo(0, 0); setTimeout(() => tripAsk(t), 350); } else toast('改好了');
+      if (!cur){ S.tripId = nid; S.tripDay = 0; render(); window.scrollTo(0, 0); setTimeout(() => tripAsk(nid, t), 350); } else toast('改好了');
     }})));
 }
 const TRIP_FMT = tr => { const a = tripDate(tr, 0), b = tripDate(tr, 1);
@@ -4686,16 +4766,74 @@ function tripShow(title, txt, hint){
   openSheet(title, h('div', null, h('div', {class: 'hint', style: {marginTop: 0}, text: hint}), h('div', {class: 'trpre', text: txt}),
     h('button', {class: 'btn block', text: '复制', onclick: () => tripCopy(txt)})));
 }
-function tripAsk(tr){
-  tripShow('让 AI 写攻略', tripInfo(tr) + `\n\n请帮我们写一份非常详细的攻略：每天按时间从早到晚排，每一站写清楚几点、去哪、怎么去、花多少钱、要注意什么，吃饭和休息也排进去，最后附上打包清单和小贴士。\n\n` + TRIP_FMT(tr),
-    '点「复制」，粘贴给反重力、豆包、DeepSeek 都行。它写完后，把回答整段复制，回来点「贴回 AI 的回答」。');
+function tripApplyAI(id, tr, raw){
+  const r = tripParse(raw);
+  if (!r.days.length){
+    toast('格式没完全对上，已放到粘贴框里给你确认');
+    tripPaste(id, tr, raw);
+    return false;
+  }
+  const t = Object.assign({}, tr, {days: r.days});
+  if (r.pack.length) t.pack = r.pack;
+  if (r.tips.length) t.tips = r.tips;
+  tripSave(id, t); S.tripDay = 0; closeSheet();
+  toast('排好了：' + r.days.length + ' 天，' + r.days.reduce((a, d) => a + d.items.length, 0) + ' 站');
+  haptic();
+  return true;
 }
-function tripChange(tr){
+function tripRunDirect(id, tr, title, prompt, hint, btnText){
+  const hasKey = !!aiKey();
+  const stat = h('div', {class: 'trstat', style: {display: 'none'}});
+  const runBtn = hasKey ? h('button', {class: 'btn block', text: btnText || '✦ 直接让 DeepSeek 生成', onclick: async () => {
+    runBtn.disabled = true; runBtn.textContent = 'DeepSeek 正在排行程…';
+    stat.style.display = 'block'; stat.textContent = '正在调用 ' + aiModel() + '，大约需要 10–25 秒，别关弹窗哦…';
+    try {
+      const ans = await aiAsk(prompt, {system: '你是贴心的情侣旅行规划师。必须严格按用户要求的【第X天】和「时间｜去哪｜怎么去｜费用数字｜要注意什么」格式输出，不要加多余开场白。'});
+      tripApplyAI(id, tr, ans);
+    } catch (e) {
+      stat.textContent = (e && e.message ? e.message : String(e)) + '。也可以展开下面手动复制。';
+      runBtn.disabled = false; runBtn.textContent = '重试 DeepSeek';
+    }
+  }}) : h('button', {class: 'btn block', text: '⚙ 先填 DeepSeek Key（一键自动写）', onclick: () => aiSettingsSheet(() => tripRunDirect(id, tr, title, prompt, hint, btnText))});
+  const manual = h('div', null,
+    h('div', {class: 'hint', style: {marginTop: '8px'}, text: hint}),
+    h('div', {class: 'trpre', text: prompt}),
+    h('button', {class: 'btn block ghost', text: '复制，粘贴给其他 AI', onclick: () => tripCopy(prompt)}));
+  openSheet(title, h('div', null,
+    hasKey ? h('div', {class: 'hint', style: {marginTop: 0}, text: '已连 DeepSeek（' + aiModel() + '），点下面按钮会自动生成并排进时间轴。'}) : null,
+    stat, runBtn,
+    hasKey ? h('details', {class: 'pfigd', style: {marginTop: '12px'}}, h('summary', {text: '不想用 DeepSeek？手动复制给其他 AI'}), manual) : manual));
+}
+function tripAsk(id, tr){
+  const prompt = tripInfo(tr) + `\n\n请帮我们写一份非常详细的攻略：每天按时间从早到晚排，每一站写清楚几点、去哪、怎么去、花多少钱、要注意什么，吃饭和休息也排进去，最后附上打包清单和小贴士。\n\n` + TRIP_FMT(tr);
+  tripRunDirect(id, tr, '让 AI 写攻略', prompt,
+    '点「复制」，粘贴给反重力、豆包、DeepSeek 都行。它写完后，把回答整段复制，回来点「贴回 AI 的回答」。',
+    '✦ 直接让 DeepSeek 写攻略');
+}
+function tripChange(id, tr){
   const ask = h('textarea', {class: 'bigta', placeholder: '想改哪里？比如：周日下雨，换成室内的；再省 200 块', style: {minHeight: '100px'}});
-  openSheet('让 AI 改一改', h('div', null, ask, h('button', {class: 'btn block', text: '生成要发给 AI 的话', onclick: () => {
+  const stat = h('div', {class: 'trstat', style: {display: 'none'}});
+  const mkPrompt = () => {
     const now = (tr.days || []).map((d, j) => `【第${j + 1}天｜${fmtW(tripDate(tr, j))}】\n` + (d.items || []).map(x => [x.tm, x.t, x.how, x.cost || 0, x.tip].join('｜')).join('\n')).join('\n');
-    tripShow('让 AI 改一改', tripInfo(tr) + `\n\n这是我们现在的行程：\n${now}\n\n想改的地方：${ask.value.trim() || '帮我们再优化一下'}\n\n请改好后给出完整的新行程，还是写得很详细。\n\n` + TRIP_FMT(tr), '复制给 AI，再把它的回答贴回来，旧的行程会被新的换掉（打过的卡也会清掉）。');
-  }})));
+    return tripInfo(tr) + `\n\n这是我们现在的行程：\n${now}\n\n想改的地方：${ask.value.trim() || '帮我们再优化一下'}\n\n请改好后给出完整的新行程，还是写得很详细。\n\n` + TRIP_FMT(tr);
+  };
+  const hasKey = !!aiKey();
+  const goBtn = hasKey ? h('button', {class: 'btn block', text: '✦ 直接让 DeepSeek 改', onclick: async () => {
+    goBtn.disabled = true; goBtn.textContent = 'DeepSeek 正在修改行程…';
+    stat.style.display = 'block'; stat.textContent = '正在按你的要求重排行程，大约 10–25 秒（改好后旧打卡会清掉）…';
+    try {
+      const ans = await aiAsk(mkPrompt(), {system: '你是贴心的情侣旅行规划师。请按用户要求修改行程，严格遵守【第X天】和「时间｜去哪｜怎么去｜费用数字｜要注意什么」格式，不要加多余开场白。'});
+      tripApplyAI(id, tr, ans);
+    } catch (e) {
+      stat.textContent = (e && e.message ? e.message : String(e)) + '。';
+      goBtn.disabled = false; goBtn.textContent = '重试 DeepSeek';
+    }
+  }}) : null;
+  const copyBtn = h('button', {class: hasKey ? 'btn block ghost' : 'btn block', style: hasKey ? {marginTop: '10px'} : null, text: hasKey ? '生成文字去手动复制' : '生成要发给 AI 的话', onclick: () => {
+    tripShow('让 AI 改一改', mkPrompt(), '复制给 AI，再把它的回答贴回来，旧的行程会被新的换掉（打过的卡也会清掉）。');
+  }});
+  openSheet('让 AI 改一改', h('div', null, ask, stat, goBtn, copyBtn,
+    !hasKey ? h('button', {class: 'btn block ghost', style: {marginTop: '10px'}, text: '⚙ 去设置 DeepSeek（可一键直接改）', onclick: () => aiSettingsSheet(() => tripChange(id, tr))}) : null));
 }
 // 把 AI 的回答读成行程：一行开头是时间就算一站
 function tripParse(text){
@@ -4716,8 +4854,9 @@ function tripParse(text){
   });
   return {days: days.filter(d => d.items.length), pack: pack.slice(0, 30), tips: tips.slice(0, 15)};
 }
-function tripPaste(id, tr){
+function tripPaste(id, tr, prefill){
   const ta = h('textarea', {class: 'bigta', placeholder: '把 AI 的回答整段粘贴在这里', style: {minHeight: '220px'}});
+  if (prefill) ta.value = prefill;
   openSheet('贴回 AI 的回答', h('div', null, ta, h('button', {class: 'btn block', text: '排进行程', onclick: () => {
     const r = tripParse(ta.value);
     if (!r.days.length){ toast('没认出来：每一站要以时间开头，比如 09:00'); return; }
@@ -4730,10 +4869,19 @@ function tripFinish(id, tr){
   const say = h('input', {class: 'input', type: 'text', maxlength: '40', placeholder: '一句话总结这次旅行（选填）'});
   const city = h('input', {type: 'text', maxlength: '10'}); city.value = (tr.where || '').slice(0, 10);
   const pk = h('div', {class: 'trpk'}, pool.slice(0, 24).map(x => { const b = h('button', {'aria-pressed': 'false', text: x.t.slice(0, 16), onclick: () => { fav = x.t.slice(0, 30); [...pk.children].forEach(c => c.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); }}); return b; }));
+  const sumQ = () => `我们刚和对象去了「${tr.where}」（${tripRange(tr)}），去了这些地方：${pool.map(x => x.t).join('、')}。${fav ? '最喜欢：' + fav + '。' : ''}花了 ${tripSpent(tr)} 元。请用一句甜甜的话（20 字以内，只输出这一句话，不要引号）帮我们总结这次旅行。`;
+  const aiSayBtn = aiKey() ? h('button', {class: 'btn block ghost', style: {margin: '8px 0'}, text: '✦ 让 DeepSeek 帮我写这句总结', onclick: async () => {
+    aiSayBtn.disabled = true; aiSayBtn.textContent = 'DeepSeek 正在想一句甜话…';
+    try {
+      const line = (await aiAsk(sumQ(), {maxTokens: 60, timeout: 25000})).replace(/^[“"「『]+|[”"」』]+$/g, '').split(/\r?\n/)[0].trim().slice(0, 40);
+      if (line){ say.value = line; toast('写好啦，不喜欢可以再点一次换一句'); haptic(); }
+    } catch (e) { toast(e && e.message ? e.message : '生成失败'); }
+    aiSayBtn.disabled = false; aiSayBtn.textContent = '✦ 再让 DeepSeek 换一句';
+  }}) : null;
   openSheet('收进旅行本', h('div', null,
     h('div', {class: 'card trlist'}, h('div', {text: '玩了 ' + tripNDays(tr) + ' 天'}), h('div', {text: '去了 ' + ok.length + ' 站（打了卡的）'}), h('div', {text: '实际花了 ' + tripSpent(tr) + ' 元' + (tr.budget ? ' / 预算 ' + tr.budget : '')})),
-    pool.length ? h('div', {class: 'hint', text: '最喜欢的一站'}) : null, pool.length ? pk : null, say,
-    h('details', {class: 'pfigd', style: {margin: '10px 0'}}, h('summary', {text: '让 AI 帮我写这句话'}), (() => { const q = `我们刚和对象去了「${tr.where}」（${tripRange(tr)}），去了这些地方：${pool.map(x => x.t).join('、')}。花了 ${tripSpent(tr)} 元。请用一句甜甜的话（20 字以内）帮我们总结这次旅行。`;
+    pool.length ? h('div', {class: 'hint', text: '最喜欢的一站'}) : null, pool.length ? pk : null, say, aiSayBtn,
+    h('details', {class: 'pfigd', style: {margin: '10px 0'}}, h('summary', {text: aiKey() ? '手动复制给其他 AI 写' : '让 AI 帮我写这句话'}), (() => { const q = sumQ();
       return h('div', null, h('div', {class: 'trpre', style: {marginTop: '8px'}, text: q}), h('button', {class: 'btn block ghost', text: '复制，粘贴给 AI', onclick: () => tripCopy(q)}), h('div', {class: 'hint', text: 'AI 写好后，把那句话粘贴到上面的框里。'})); })()),
     h('div', {class: 'group'}, h('label', {class: 'field'}, h('span', {text: '同时记进「去过的地方」，城市'}), city)),
     h('button', {class: 'btn block', text: '做成小卡片', onclick: () => {
