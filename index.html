@@ -4712,14 +4712,14 @@ function tripSeed(){
     tips: ['12/17查价：门票官网473元/人，Trip.com两人888元；优速通14项1000元/人，太贵不建议', '酒店已选季选（两晚356元）；备选：美居466元取消政策未显示，奈斯克林648元近高楼金站有班车，智选假日798元，建国扉缦962元含早餐', '周六园区09:00-20:00，城市大道07:00-22:00；演出场次看官方App当天时间', '周五集合点：西直门凯德MALL，她从马连洼坐16号线到国家图书馆换4号线到西直门，约30分钟', '看官方App实时排队，超过50分钟的先跳过；周六约-12～2°C，室内外穿插玩']};
   if (!Store.get('tripSeed') && !Store.all('trip').length){
     Store.put('tripSeed', 'flag', {at: Date.now()});
-    Store.put('tripUsjV189', 'flag', {at: Date.now()});
+    Store.put('tripUsjV190', 'flag', {at: Date.now()});
     tripSave('trip_usj', Object.assign({}, plan, {by: S.me, at: Date.now()}));
     return;
   }
   // v188：修复图片未嵌入的问题，行程详细版一次性更新（只换一次，之后在 App 里改的不会被覆盖）
   const cur = Store.get('trip_usj');
-  if (cur && !cur.fin && !Store.get('tripUsjV189')){
-    Store.put('tripUsjV189', 'flag', {at: Date.now()});
+  if (cur && !cur.fin && !Store.get('tripUsjV190')){
+    Store.put('tripUsjV190', 'flag', {at: Date.now()});
     tripSave('trip_usj', Object.assign({}, cur, plan));
     toast('环球影城行程已更新成新版');
   }
@@ -4754,6 +4754,18 @@ function tripView(p){
       h('div', {class: 'dt', text: tripRange(b)})))));
   p.append(g);
 }
+function openAmap(place, webUrl){
+  const kw = encodeURIComponent(place || '');
+  const ua = navigator.userAgent || '';
+  let scheme = null;
+  if (/Android/i.test(ua)) scheme = 'androidamap://poi?sourceApplication=our-days&keywords=' + kw + '&dev=0';
+  else if (/iPhone|iPad|iPod/i.test(ua)) scheme = 'iosamap://poi?sourceApplication=our-days&name=' + kw + '&dev=0';
+  if (!scheme){ window.open(webUrl, '_blank'); return; }
+  const t = Date.now();
+  const fallback = setTimeout(() => { if (!document.hidden && Date.now() - t < 3000) window.open(webUrl, '_blank'); }, 1800);
+  document.addEventListener('visibilitychange', function once(){ if (document.hidden){ clearTimeout(fallback); document.removeEventListener('visibilitychange', once); } });
+  location.href = scheme;
+}
 function tripDetail(p, id, tr){
   const nd = tripNDays(tr); if (!(S.tripDay < nd)) S.tripDay = 0;
   const its = tripItems(tr), ok = its.filter(x => x.ok).length, left = (tr.budget || 0) - tripPlan(tr);
@@ -4780,7 +4792,7 @@ function tripDetail(p, id, tr){
         x.addr ? h('div', {class: 'traddr', text: x.addr}) : null,
         x.det ? h('div', {class: 'trdet', text: x.det}) : null,
         (x.eats && x.eats.length) ? h('div', {class: 'treats'}, h('b', {text: '🍽 推荐吃什么'}), x.eats.map(e => h('div', {text: '· ' + e}))) : null,
-        x.nav ? h('a', {class: 'trnav', href: x.nav, target: '_blank', rel: 'noopener', text: '🧭 打开导航'}) : null,
+        x.nav ? h('a', {class: 'trnav', href: x.nav, target: '_blank', rel: 'noopener', text: '🧭 高德导航', onclick: e => { e.preventDefault(); openAmap(x.place || x.t, x.nav); }}) : null,
         x.cost ? h('div', null, h('span', {class: 'mo', text: '约 ' + x.cost + ' 元'})) : null, x.tip ? h('div', {class: 'tp', text: '· ' + x.tip}) : null,
         h('div', {class: 'op'},
           h('button', {text: '改', onclick: () => tripItemSheet(x, v => edit((t, a) => { a[i] = Object.assign(a[i], v); a.sort((m, n) => (m.tm || '99').localeCompare(n.tm || '99')); }))}),
