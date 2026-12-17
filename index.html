@@ -4712,14 +4712,14 @@ function tripSeed(){
     tips: ['12/17查价：门票官网473元/人，Trip.com两人888元；优速通14项1000元/人，太贵不建议', '酒店已选季选（两晚356元）；备选：美居466元取消政策未显示，奈斯克林648元近高楼金站有班车，智选假日798元，建国扉缦962元含早餐', '周六园区09:00-20:00，城市大道07:00-22:00；演出场次看官方App当天时间', '周五集合点：西直门凯德MALL，她从马连洼坐16号线到国家图书馆换4号线到西直门，约30分钟', '看官方App实时排队，超过50分钟的先跳过；周六约-12～2°C，室内外穿插玩']};
   if (!Store.get('tripSeed') && !Store.all('trip').length){
     Store.put('tripSeed', 'flag', {at: Date.now()});
-    Store.put('tripUsjV188', 'flag', {at: Date.now()});
+    Store.put('tripUsjV189', 'flag', {at: Date.now()});
     tripSave('trip_usj', Object.assign({}, plan, {by: S.me, at: Date.now()}));
     return;
   }
   // v188：修复图片未嵌入的问题，行程详细版一次性更新（只换一次，之后在 App 里改的不会被覆盖）
   const cur = Store.get('trip_usj');
-  if (cur && !cur.fin && !Store.get('tripUsjV188')){
-    Store.put('tripUsjV188', 'flag', {at: Date.now()});
+  if (cur && !cur.fin && !Store.get('tripUsjV189')){
+    Store.put('tripUsjV189', 'flag', {at: Date.now()});
     tripSave('trip_usj', Object.assign({}, cur, plan));
     toast('环球影城行程已更新成新版');
   }
@@ -4775,7 +4775,7 @@ function tripDetail(p, id, tr){
     p.append(h('div', {class: 'trst' + (x.ok ? ' ok' : '')},
       h('div', {class: 'rl'}, h('div', {class: 'tm', text: x.tm || ''}), h('button', {class: 'dot', 'aria-label': '打卡', text: x.ok ? '✓' : '', onclick: () => { haptic(); edit((t, a) => { a[i].ok = !a[i].ok; }); toast(x.ok ? '取消打卡' : '打卡 ✓'); }}), i < items.length - 1 ? h('div', {class: 'ln'}) : null),
       h('div', {class: 'bx'}, h('div', {class: 't', text: x.t}), x.how ? h('div', {class: 'k', text: x.how}) : null,
-        x.img ? h('img', {class: 'trimg', src: TRIP_IMG[x.img] || x.img, alt: x.t, loading: 'lazy'}) : null,
+        x.img ? h('img', {class: 'trimg', src: (typeof TRIP_IMG !== 'undefined' && TRIP_IMG[x.img]) || x.img, alt: x.t, loading: 'lazy'}) : null,
         x.place ? h('div', {class: 'trplace', text: '📍 ' + x.place}) : null,
         x.addr ? h('div', {class: 'traddr', text: x.addr}) : null,
         x.det ? h('div', {class: 'trdet', text: x.det}) : null,
